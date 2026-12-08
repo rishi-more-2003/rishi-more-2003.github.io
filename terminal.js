@@ -212,8 +212,8 @@
       return (who ? `${who}: ` : '') + e.textContent.replace(/\s+/g, ' ').trim();
     };
     facts(['behave', 'fast', 'faster'].map(k => [k, line(k)]).filter(([, v]) => v));
-    const uni = read('[data-fact="uni"]'), base = read('[data-fact="base"]');
-    if (uni || base) print([uni, base && `based in ${base}`].filter(Boolean).join('. ') + '.', 'muted');
+    const now = read('[data-fact="now"]'), uni = read('[data-fact="uni"]'), base = read('[data-fact="base"]');
+    if (now || uni || base) print([now && `now at ${now}`, uni, base && `based in ${base}`].filter(Boolean).join('. ') + '.', 'muted');
   }
 
   function skills() {
@@ -622,11 +622,13 @@
   }
 
   function hire() {
-    print('good instinct.', 'gold');
+    // whoever the page says i work for now got there first
+    const now = read('[data-fact="now"]').replace(/\s*\(.*\)$/, '');
+    print(now ? `good instinct, a little late. ${now} got there first.` : 'good instinct.', 'gold');
     const m = notes(), rows = [['resume', link(resumeHref(), resumeHref())]];
     if (m && m.to) rows.push(['email', link(`mailto:${m.to}`, m.to)]);
     facts(rows);
-    print('or leave a note right here: ', 'muted').append(cmdButton('msg'));
+    print(now ? 'still happy to talk. leave a note right here: ' : 'or leave a note right here: ', 'muted').append(cmdButton('msg'));
   }
 
   function nothingToInstall() {
